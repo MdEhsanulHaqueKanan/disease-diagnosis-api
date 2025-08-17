@@ -14,4 +14,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # --- Stage 5: Define the run command ---
-CMD ["gunicorn", "--bind", "0.0.0.0:10000", "--timeout", "120", "app:app"]
+# FIX: Use the $PORT environment variable provided by Render instead of a hardcoded port.
+# We also use the "shell" form of CMD to allow the variable to be substituted.
+CMD gunicorn --bind 0.0.0.0:$PORT --timeout 120 app:app
